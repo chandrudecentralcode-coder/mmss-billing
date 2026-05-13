@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ── Dark form elements ── */
+input, select, textarea { color-scheme: dark; }
+input:focus, select:focus, textarea:focus { outline: none; }
+
+/* ── Table transitions ── */
+tbody tr { transition: background-color 0.1s ease; }
+
+/* ── Interactive press ── */
+button:active:not(:disabled) { transform: scale(0.97); }
+a:active { transform: scale(0.97); }
+
+/* ── Selection highlight ── */
+::selection { background: rgba(16, 185, 129, 0.25); color: #f1f5f9; }
+
+/* ── Number input arrows hidden for cleaner look ── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { opacity: 0; }
+input[type="number"]:hover::-webkit-inner-spin-button,
+input[type="number"]:hover::-webkit-outer-spin-button { opacity: 0.6; }
+
+/* ── Card hover glow animation ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  50%       { box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.12); }
+}
+
+/* ── Fade-in for page content ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main > * { animation: fade-in 0.18s ease both; }
+
+/* ── Gradient text utility ── */
+.gradient-text {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Badge pulse for alerts ── */
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
